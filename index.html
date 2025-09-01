@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Sürpriz</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        overflow: hidden;
+        background-color: #f0f0f0;
+        position: relative;
+      }
+
+      .heart {
+        position: absolute;
+        font-size: 24px;
+        animation: float 5s linear infinite;
+      }
+        
+        @keyframes float {
+            0% {
+            transform: translateY(100vh) scale(1);
+            opacity: 1; /* başta tam görünür */
+            }
+            50% {
+            opacity: 1; /* yukarıda hâlâ belirgin */
+            }
+            100% {
+            transform: translateY(-50px) scale(1.5);
+            opacity: 0; /* en yukarıda soluyor */
+            }
+        }
+    </style>
+</head>
+<body style="background-color: white">
+    <h1>Sürprizzz!</h1>
+       <br>
+       <br>
+    <ul>
+       <h3>Seçil Hocam</h3>
+       <li>İyi ki varsınız Seçil hocam,</li>
+       <li>Sizi çok seviyorum,</li>
+       <li>Sizin gibi bireyleri görmek istiyorum,</li>
+       <li>İyi ki bizimle spora geliyorsun.</li>
+       <br>
+       <br>
+       <h2>Ekibimiz</h2>
+       <li>Burnout ekibimiz sizlerle mutlu,</li>
+       <li>Sizin gibi iyi niyetli insanlarla dolu,</li>
+       <li>Hey Social bizlerin çabasıyla oluştu,</li>
+       <li>Bizim gibi gayret gösterenler az bulundu!</li>    
+       <br>
+       <br>
+       <h2>Burcu Hocam</h2>
+       <li>Sizin gibi iyilik yapan,</li>
+       <li>Zor bulunur Burcu hocam.</li>
+       <li>İyi ki varsınız, sizi çok seviyoruz,</li>
+       <li>Ekibimizi gördükçe mutlu oluyoruz.</li>
+    </ul>
+
+<script>
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '<span style="color:#d91a37;">❤️</span>';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = (Math.random() * 30 + 30) + 'px';
+    heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 6000);
+  }
+
+   setInterval(createHeart, 400);
+</script>
+</body>
+</html>
